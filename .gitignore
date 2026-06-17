@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+data/raw/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sql
+companies.yaml.draft
+# Curated target list — kept local. Start from companies.example.yaml.
+/companies.yaml
+
+# Maintainer-local target lists / notes — kept out of the public repo.
+/job_targets.xlsx
+/labs_and_schools.md
+/TODO.md
+
+.DS_Store
+.idea/
+.vscode/
+
+.env
+.env.local
+
+.claude/
+
+# Keep the local profile (resume + goals) private, but ship the goals template.
+profile/*
+!profile/goals.example.md

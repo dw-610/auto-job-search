@@ -1,0 +1,65 @@
+# Example company config — copy to companies.yaml and curate your own list:
+#
+#   cp companies.example.yaml companies.yaml
+#
+# companies.yaml is the hand-curated source of truth for what gets scraped. It
+# is gitignored so your target list stays private; this file is the template.
+# One entry per ATS family is shown below — all are real, public boards you can
+# scrape as-is.
+#
+# Fields:
+#   name        display name (also the --company filter value)
+#   ats         greenhouse | lever | ashby | workday | usajobs
+#   slug        board identifier for the ATS (see per-ATS notes below)
+#   careers_url informational only; not fetched
+#   priority    optional, lower = more important (sorting/filtering only)
+#   params      per-ATS extras (Workday cluster/board, USAJOBS filters)
+
+# --- Greenhouse: slug is the board token from boards.greenhouse.io/<slug> ---
+- name: Anthropic
+  ats: greenhouse
+  slug: anthropic
+  careers_url: https://www.anthropic.com/careers
+  priority: 1
+
+# --- Lever: slug is the token from jobs.lever.co/<slug> ---
+- name: Shield AI
+  ats: lever
+  slug: shieldai
+  careers_url: https://shield.ai/careers
+  priority: 2
+
+# --- Ashby: slug is the org name from jobs.ashbyhq.com/<slug> ---
+- name: Cohere
+  ats: ashby
+  slug: cohere
+  careers_url: https://cohere.com/careers
+  priority: 2
+
+# --- Workday: needs tenant subdomain (slug) + cluster (wd) + board, all read
+#     off the careers URL: https://<slug>.wd<wd>.myworkdayjobs.com/<board>
+- name: NVIDIA
+  ats: workday
+  slug: nvidia
+  careers_url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
+  priority: 2
+  params:
+    wd: 5
+    board: NVIDIAExternalCareerSite
+    fetch_descriptions: true   # default; set false to skip per-listing GETs
+
+# --- USAJOBS: slug is an agency Organization code, NOT a name. Codes are
+#     unintuitive (DOE = DN, NIST = CM57, AFRL lives under AF1M). Authoritative
+#     list: data.usajobs.gov/api/codelist/agencysubelements
+#     Requires USAJOBS_API_KEY + USAJOBS_USER_AGENT in .env.
+- name: NIST
+  ats: usajobs
+  slug: CM57
+  careers_url: https://www.nist.gov/careers
+  priority: 1
+
+- name: AFRL
+  ats: usajobs
+  slug: AF1M        # Air Force Materiel Command — AFRL listings live here
+  careers_url: https://www.afrl.af.mil/Careers/
+  priority: 1

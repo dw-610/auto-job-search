@@ -1,0 +1,7 @@
+requests>=2.32
+PyYAML>=6.0
+openpyxl>=3.1
+anthropic>=0.43
+openai>=1.66
+google-genai>=1.0
+python-dotenv>=1.0
